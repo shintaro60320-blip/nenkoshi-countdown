@@ -2,11 +2,11 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>年越しカウントダウン｜OBS に置くだけの無料ページ</title>
-<meta name="description" content="配信の画面に年越しまでの残り時間を出す、無料のカウントダウン。OBS のブラウザソースに URL を貼るだけ。背景は透明で、0時に「あけましておめでとうございます」と紙吹雪が出ます。登録・ダウンロード不要。">
+<title>しずかな年越し時計｜こたつ・晩酌の深夜雑談向け・OBS に置くだけの無料カウントダウン</title>
+<meta name="description" content="夜更けの雑談配信のための、しずかな年越しカウントダウン。花火も紙吹雪もなく、0時に「新しい年も、ここで話そう」へ静かに切り替わります。OBS のブラウザソースに URL を貼るだけ。背景は透明。登録・ダウンロード不要・無料。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{--bg:#0d1020;--card:#171c33;--gold:#e9c46a;--ink:#f6f1e3;--sub:#b9b4a6;--line:#2c3354}
+:root{--bg:#17130f;--card:#211b15;--gold:#e0a45c;--ink:#f1e8d8;--sub:#b3a892;--line:#3a3026}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;line-height:1.75}
 main{max-width:860px;margin:0 auto;padding:28px 18px 56px}
@@ -18,25 +18,25 @@ h1 span{color:var(--gold)}
 section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;margin-top:18px}
 h2{font-size:18px;margin:0 0 10px;color:var(--gold)}
 label{display:block;font-size:14px;color:var(--sub);margin:8px 0 4px}
-input[type=datetime-local]{background:#0f1428;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:15px;max-width:100%}
+input[type=datetime-local]{background:#120f0c;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:15px;max-width:100%}
 .url{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.url input{flex:1 1 260px;min-width:0;background:#0f1428;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px}
+.url input{flex:1 1 260px;min-width:0;background:#120f0c;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px}
 button{background:var(--gold);color:#1b1400;border:0;border-radius:8px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer}
 button.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
 ol{margin:0;padding-left:1.3em}
 li{margin:4px 0}
 small,.note{color:var(--sub);font-size:13px}
-code{background:#0f1428;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+code{background:#120f0c;border:1px solid var(--line);border-radius:4px;padding:0 4px}
 footer{margin-top:28px;color:var(--sub);font-size:12px;text-align:center}
 </style>
 </head>
 <body>
 <main>
-  <h1>年越し<span>カウントダウン</span>（OBS 用・無料）</h1>
-  <p class="lead">配信の画面に、年越しまでの残り時間を出すページです。OBS のブラウザソースに URL を貼るだけ。背景は透明で、0時になると「あけましておめでとうございます」と紙吹雪が出ます。登録もダウンロードも要りません。</p>
+  <h1>しずかな<span>年越し時計</span>（OBS 用・無料）</h1>
+  <p class="lead">こたつで、晩酌しながら、いつもの常連さんと話しているうちに年が明ける。そんな夜更けの雑談配信のための時計です。花火も紙吹雪もありません。0時になると、数字がゆっくり薄れて「新しい年も、ここで話そう」に切り替わります。OBS のブラウザソースに URL を貼るだけ。背景は透明で、登録もダウンロードも要りません。</p>
 
   <div class="preview"><iframe id="pv" title="見本" src="clock.html?demo=1"></iframe></div>
-  <p><button class="ghost" id="try">年明けの演出を15秒後に試す</button> <button class="ghost" id="back">見本を元に戻す</button></p>
+  <p><button class="ghost" id="try">0時の切り替わりを15秒後に試す</button> <button class="ghost" id="back">見本を元に戻す</button></p>
 
   <section>
     <h2>1. URL を作る</h2>
@@ -61,10 +61,10 @@ footer{margin-top:28px;color:var(--sub);font-size:12px;text-align:center}
     <h2>よくある質問</h2>
     <p><b>お金はかかりますか？</b><br>かかりません。配信・アーカイブ・切り抜きで使ってかまいません。</p>
     <p><b>文字が出ません</b><br>OBS のブラウザソースの幅と高さが小さすぎると見えにくくなります。配信の画面と同じ大きさにしてください。</p>
-    <p><b>コメントで来年の抱負を流したい</b><br>わんコメ用の「コメントで抱負が流れる版」を準備中です。</p>
+    <p><b>上の言葉を変えたい</b><br>URL の後ろに <code>?ue=今年も、来てくれてありがとう</code> のように付けると、上の言葉が替わります。0時のあとの言葉は <code>ato=…</code> で替わります（どちらも24文字まで。URL にもう <code>?</code> がある時は <code>&amp;</code> でつなぎます）。</p>
   </section>
 
-  <footer>アプリエ（オーダーメイドのアプリ工房）が作りました。</footer>
+  <footer>制作：アプリエ</footer>
 </main>
 <script>
 (function(){
