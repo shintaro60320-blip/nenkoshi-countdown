@@ -77,7 +77,9 @@ const SETTEI = {
   const DEMO = q.get("demo") === "1";
   const now0 = new Date();
   const TEST = parseInt(q.get("test") || "0", 10);
-  const realTarget = q.get("target") ? new Date(q.get("target")) : new Date(now0.getFullYear() + 1, 0, 1, 0, 0, 0);
+  /* 1月1日〜3日に開き直した時は、来年までの残り時間に戻さず、新年の言葉を出す */
+  const SANGANICHI = now0.getMonth() === 0 && now0.getDate() <= 3;
+  const realTarget = q.get("target") ? new Date(q.get("target")) : new Date(now0.getFullYear() + (SANGANICHI ? 0 : 1), 0, 1, 0, 0, 0);
   const target = TEST > 0 ? new Date(now0.getTime() + TEST * 1000) : realTarget;
   const NEXT_YEAR = realTarget.getFullYear();
 
@@ -86,6 +88,9 @@ const SETTEI = {
   const ato = (q.get("ato") || SETTEI.ato || "").trim();
   if (ue) $("msg").textContent = cut(ue, 24);
   if (ato) $("nymsg").textContent = cut(ato, 24);
+  /* 長い言葉は、画面からはみ出さないように字を小さくする */
+  const nagasa = Array.from($("nymsg").textContent).length;
+  if (nagasa > 16) $("nymsg").style.fontSize = (4.4 * 16 / nagasa).toFixed(2) + "vw";
   $("yy").textContent = NEXT_YEAR;
   if (DEMO) document.body.classList.add("demo");
 
@@ -106,8 +111,14 @@ const SETTEI = {
     $("mm").textContent = pad(Math.floor((s % 3600) / 60));
     $("ss").textContent = pad(s % 60);
   }
-  function newYear() {
+  function newYear(now) {
     done = true;
+    if (now) {
+      $("clock").hidden = true;
+      $("newyear").hidden = false;
+      $("newyear").classList.add("show");
+      return;
+    }
     $("hh").textContent = $("mm").textContent = $("ss").textContent = "00";
     $("days").hidden = true;
     $("clock").classList.add("fade");
@@ -117,6 +128,7 @@ const SETTEI = {
       requestAnimationFrame(() => requestAnimationFrame(() => $("newyear").classList.add("show")));
     }, 2400);
   }
+  if (target - new Date() <= 0) newYear(true);
   tick();
   setInterval(tick, 250);
 })();
